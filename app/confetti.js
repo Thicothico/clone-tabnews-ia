@@ -8,8 +8,7 @@ const ConfettiEffect = dynamic(() => import("react-confetti"), {
 });
 
 export default function Confetti() {
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const [enabled, setEnabled] = useState(false);
+  const [dimensions, setDimensions] = useState(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -19,8 +18,6 @@ export default function Confetti() {
     if (prefersReducedMotion || window.innerWidth < 768) {
       return;
     }
-
-    setEnabled(true);
 
     function updateDimensions() {
       window.requestAnimationFrame(() => {
@@ -37,7 +34,7 @@ export default function Confetti() {
     return () => window.removeEventListener("resize", updateDimensions);
   }, []);
 
-  if (!enabled) {
+  if (!dimensions) {
     return null;
   }
 

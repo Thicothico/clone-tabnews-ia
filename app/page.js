@@ -58,7 +58,10 @@ export default function Home() {
           </p>
           <Suspense
             fallback={
-              <p className="content-count" aria-label="Carregando quantidade de conteúdos">
+              <p
+                className="content-count"
+                aria-label="Carregando quantidade de conteúdos"
+              >
                 <strong>—</strong> conteúdos publicados no TabNews
               </p>
             }
